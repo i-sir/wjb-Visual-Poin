@@ -1,0 +1,128 @@
+<include file="public@header"/>
+</head>
+<body>
+	<div class="wrap">
+		<ul class="nav nav-tabs">
+			<li ><a href="{:url('article/index')}">所有文章</a></li>
+			<li class="active"><a href="{:url('article/add')}">添加文章</a></li>
+		</ul>
+		<form method="post" class="form-horizontal js-ajax-form margin-top-20" action="{:url('article/editPost')}">
+			<div class="row">
+				<div class="col-md-9">
+					<table class="table table-bordered">
+						<tr>
+							<th>分类<span class="form-required">*</span></th>
+							<td>
+								<select class="form-control" name="cate_id" >
+									<foreach name="category_list" item="vo">
+										<option value="{$vo.id}"  <if condition="$vo.id eq $item['cate_id']">selected</if>   >{$vo.name}</option>
+									</foreach>
+								</select>
+							</td>
+						</tr>
+						<tr>
+							<th>标题</th>
+							<td>
+								<input class="form-control" type="text" style="width:400px;" name="title" id="title"
+									 value="{$item.title}" placeholder="请输入标题"/>
+							</td>
+						</tr>
+					   
+						<tr>
+							<th>摘要</th>
+							<td>
+								<textarea class="form-control" name="summary" id="summary"
+										  style="width: 47%; height: 100px;" placeholder="请填写摘要">{$item.summary}</textarea>
+							</td>
+						</tr>
+						<tr>
+							<th>视频</th>
+							<td>
+								<input id="file-video" class="form-control" type="text" name="video_url"
+								value="{$item.video_url}" placeholder="请上传视频文件" style="width: 200px;">
+								<notempty name="item.video_url">
+									<a id="file-video-preview" href="{:cmf_get_file_download_url($item.video_url)}"
+										target="_blank">下载</a>
+								</notempty>
+								<a href="javascript:uploadOne('文件上传','#file-video','video');">上传</a>
+								<!-- <input class="form-control" type="text" style="width:400px;" name="video_url" id="title"
+									   required value="" placeholder="请输入视频vid"  /> -->
+							</td>
+						</tr>
+						<tr>
+							<th>内容</th>
+							<td>
+								<script type="text/plain" id="content" name="post">{$item.post}</script>
+							</td>
+						</tr>
+					</table>
+				</div>
+				<div class="col-md-3">
+					<table class="table table-bordered">
+						<tr>
+							<th><b>缩略图 </b>
+								<p style="font-size: 4px">建议尺寸750*400</p></th>
+						</tr>
+						<tr>
+							<td>
+								<div style="text-align: center;">
+									<input type="hidden" name="thumb" id="thumb" value="{$item.thumb}">
+									<a href="javascript:uploadOneImage('图片上传','#thumb');">
+										<if condition="empty($item.thumb)">
+											<img src="__TMPL__/public/assets/images/default-thumbnail.png"
+												 id="thumb-preview"
+												 width="135" style="cursor: pointer"/>
+											<else/>
+											<img src="{:cmf_get_image_preview_url($item.thumb)}"
+												 id="thumb-preview"
+												 width="135" style="cursor: pointer"/>
+											</if>
+									</a>
+									<input type="button" class="btn btn-sm"
+										   onclick="$('#thumb-preview').attr('src','__TMPL__/public/assets/images/default-thumbnail.png');$('#thumb').val('');return false;"
+										   value="取消图片">
+								</div>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+		
+			
+			<div class="form-group">
+				<div class="col-sm-offset-2 col-sm-10">
+					<input type="hidden" name="id" value="{$item.id}">
+					<button type="submit" class="btn btn-primary js-ajax-submit">{:lang('SAVE')}</button>
+					<a class="btn btn-default" href="{:url('article/index')}">{:lang('BACK')}</a>
+				</div>
+			</div>
+		</form>
+	</div>
+	<script src="__STATIC__/js/admin.js"></script>
+	<script type="text/javascript">
+		//编辑器路径定义
+		var editorURL = GV.WEB_ROOT;
+	</script>
+	<script type="text/javascript" src="__STATIC__/js/ueditor/ueditor.config.js"></script>
+	<script type="text/javascript" src="__STATIC__/js/ueditor/ueditor.all.min.js"></script>
+	<script type="text/javascript">
+		$(function () {
+	
+			editorcontent = new baidu.editor.ui.Editor();
+			editorcontent.render('content');
+			try {
+				editorcontent.sync();
+			} catch (err) {
+			}
+	
+			$('.btn-cancel-thumbnail').click(function () {
+				$('#thumbnail-preview').attr('src', '__TMPL__/public/assets/images/default-thumbnail.png');
+				$('#thumbnail').val('');
+			});
+	
+		});
+	
+		
+	</script>
+</body>
+</html>

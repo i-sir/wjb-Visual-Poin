@@ -1,0 +1,111 @@
+<include file="public@header"/>
+</head>
+<body>
+<div class="wrap js-check-wrap">
+    <ul class="nav nav-tabs">
+        <li><a href="{:url('resource/find_resource')}">资源列表</a></li>
+        <li class="active"><a href="{:url('resource/add_resource')}">增加资源</a></li>
+    </ul>
+    <form action="{:url('resource/resourceAddPost')}" method="post" class="form-horizontal js-ajax-form margin-top-20">
+        <div class="row">
+            <div class="col-md-9">
+                <table class="table table-bordered">
+                    <tr>
+                        <th>描述<span class="form-required">*</span></th>
+                        <td>
+                            <input class="form-control" type="text" required style="width:400px;" name="name" id="name"
+                                   value=""  placeholder="请输入描述"/>
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <th>附件<span class="form-required">*</span></th>
+                        <td>
+                            <input id="file-video" class="form-control" type="text" name="accessory"
+                                   value="" placeholder="请上传文件" required style="width: 200px;">
+                            <notempty name="item.accessory">
+                                <a id="file-video-preview" href="{:cmf_get_file_download_url($ite.accessory)}"
+                                   target="_blank">下载</a>
+                            </notempty>
+                            <a href="javascript:uploadOne('文件上传','#file-video','file');">上传</a>
+                            <!-- <input class="form-control" type="text" style="width:400px;" name="video_url" id="title"
+                                   required value="" placeholder="请输入视频vid"  /> -->
+                        </td>
+                    </tr>
+
+
+                    <tr style="width: 150px;">
+                        <th>排序<span class="form-required">*</span></th>
+                        <td>
+                            <input class="form-control" type="number" style="width:400px;" name="list_order"
+                                   id="list_order" value="10000" min="1" required placeholder="请输入排序"/>
+                        </td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+
+            <!--            <div class="col-md-3">-->
+            <!--                <table class="table table-bordered">-->
+            <!--                    <tr>-->
+            <!--                        <th><b>缩略图 </b>-->
+            <!--                            <p style="font-size: 4px">建议尺寸750*400</p></th>-->
+            <!--                    </tr>-->
+            <!--                    <tr>-->
+            <!--                        <td>-->
+            <!--                            <div style="text-align: center;">-->
+            <!--                                <input type="hidden" name="image" id="thumb" value="">-->
+            <!--                                <a href="javascript:uploadOneImage('图片上传','#thumb');">-->
+            <!--                                    <img src="__TMPL__/public/assets/images/default-thumbnail.png" id="thumb-preview"-->
+            <!--                                         width="135" style="cursor: hand"/>-->
+            <!--                                </a>-->
+            <!--                                <input type="button" class="btn btn-sm"-->
+            <!--                                       onclick="$('#thumb-preview').attr('src','__TMPL__/public/assets/images/default-thumbnail.png');$('#thumb').val('');return false;"-->
+            <!--                                       value="取消图片" multiple="multiple">-->
+            <!--                            </div>-->
+            <!--                        </td>-->
+            <!--                    </tr>-->
+            <!--                </table>-->
+            <!--            </div>-->
+
+
+        </div>
+        <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-10">
+                <button type="submit" class="btn btn-primary js-ajax-submit">{:lang('ADD')}</button>
+                <a class="btn btn-default" href="{:url('resource/find_resource')}">{:lang('BACK')}</a>
+            </div>
+        </div>
+    </form>
+</div>
+<script type="text/javascript" src="__STATIC__/js/admin.js"></script>
+<script type="text/javascript">
+    //编辑器路径定义
+    var editorURL = GV.WEB_ROOT;
+</script>
+<script type="text/javascript" src="__STATIC__/js/ueditor/ueditor.config.js"></script>
+<script type="text/javascript" src="__STATIC__/js/ueditor/ueditor.all.min.js"></script>
+<script type="text/javascript">
+    $(function () {
+
+        editorcontent = new baidu.editor.ui.Editor();
+        editorcontent.render('content');
+        try {
+            editorcontent.sync();
+        } catch (err) {
+        }
+
+        $('.btn-cancel-thumbnail').click(function () {
+            $('#thumbnail-preview').attr('src', '__TMPL__/public/assets/images/default-thumbnail.png');
+            $('#thumbnail').val('');
+        });
+
+    });
+
+
+</script>
+</body>
+</html>

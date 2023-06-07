@@ -1,0 +1,153 @@
+<include file="public@header"/>
+</head>
+
+<style type="text/css">
+    .pic-list li {
+        margin-bottom: 5px;
+    }
+</style>
+
+
+<body>
+<div class="wrap js-check-wrap">
+    <ul class="nav nav-tabs">
+        <li class="active"><a>编辑</a></li>
+
+    </ul>
+    <form action="{:url('gradient/addPost')}" method="post"
+          class="form-horizontal js-ajax-form margin-top-20">
+
+
+        <div class="form-group">
+            <label class="col-sm-2 control-label"><span class="form-required">*</span>管理:
+                <span style="font-size: 5px;color: red">
+                    <br>第一个框为梯度
+                    <br>第二个框为角度
+                </span>
+            </label>
+            <div class="col-md-5 col-sm-10">
+                <div class="layui-form-item">
+                    <!--   <label class="layui-form-label">选项</label>-->
+                    <div class="layui-input-inline" id="last">
+
+
+                        <foreach name="item.gradient_and_angle" item="vo">
+                            <div class="layui-form-item" style="display: flex">
+                                <div class="layui-input-inline">
+                                    <input type="text" name="gradient[]" placeholder="请输入最小梯度(%)" lay-verify="required"
+                                           value="{$vo.gradient|default=''}" class="form-control">
+                                    <!--                                    <input type="number" name="volume_value[]" placeholder="请输入体积" lay-verify="required"-->
+                                    <!--                                           value="{$vo.value|default=''}" class="form-control">-->
+                                    <input type="number" name="angle[]" placeholder="请输入角度(°)" lay-verify="required"
+                                           value="{$vo.angle|default=''}" class="form-control">
+                                </div>
+                                <!--                            <input type="hidden" name="id[]" lay-verify="required" value="{$vo.id|default=''}"-->
+                                <!--                                   class="form-control">-->
+                                <div class="layui-input-block" style="margin-left: 80px">
+                                    <button type="button" class="layui-btn layui-btn-danger layui-btn-sm removeclass"><i
+                                            class="layui-icon">&#xe67e;</i></button>
+                                </div>
+                            </div>
+                        </foreach>
+
+                        <div class="layui-form-item" style="display: flex">
+                            <div class="layui-input-inline">
+                                <input type="text" name="gradient[]" placeholder="请输入最小梯度(%)" lay-verify="required"
+                                       value="" class="form-control">
+                                <!--                                <input type="number" name="volume_value[]" placeholder="请输入体积" lay-verify="required"-->
+                                <!--                                       value="" class="form-control">-->
+                                <input type="number" name="angle[]" placeholder="请输入角度(°)" lay-verify="required"
+                                       value="" class="form-control">
+                            </div>
+                            <div class="layui-input-block" style="margin-left: 80px">
+                                <button id="add" type="button" class="layui-btn layui-btn-warm layui-btn-sm">
+                                    <i class="layui-icon">&#xe654;</i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-10">
+                <button type="submit" class="btn btn-primary js-ajax-submit">{:lang('编辑')}</button>
+            </div>
+        </div>
+
+
+    </form>
+</div>
+<script type="text/javascript" src="__STATIC__/js/admin.js"></script>
+
+
+<script>
+    layui.use(['element', 'jquery', 'layer', 'form', 'laydate'], function () {
+        var form = layui.form
+            , element = layui.element
+            , laydate = layui.laydate
+            , $ = layui.$;
+
+
+        //删除动态添加的input输入框
+        $("body").on('click', ".removeclass", function () {
+            //元素移除前校验是否被引用
+            var approvalName = $(this).parent().prev('div.layui-input-inline').children().val();
+            var parentEle = $(this).parent().parent();
+            parentEle.remove();
+        });
+
+
+        //基础体积
+        var x = 0;
+        $("#add").click(function () {
+            var this_craft = this.value;
+            var str = '<div class="layui-form-item" style="display: flex">' +
+                '<div class="layui-input-inline">' +
+                '<input type="text" name="gradient[]" placeholder="请输入最小梯度(%)"  autocomplete="off" class="form-control">' +
+                // '<input type="number" name="volume_value[]" placeholder="请输入体积"  autocomplete="off" class="form-control">' +
+                '<input type="number" name="angle[]" placeholder="请输入角度(°)"  autocomplete="off" class="form-control">' +
+                '</div>' +
+
+                '<div class="layui-input-block" style="margin-left: 80px">' +
+                '<button type="button" class="layui-btn layui-btn-danger layui-btn-sm removeclass"> <i class="layui-icon">&#xe67e;</i> </button>' +
+                '</div>' +
+                '</div>';
+
+            $("#last").append(str);
+            x++;
+            form.render('select');
+        });
+
+
+    })
+</script>
+
+
+<style>
+    .layui-input-inline input {
+        width: 190px;
+    }
+
+    .layui-input-inline .layui-unselect {
+        width: 190px;
+    }
+
+    .craft-parent {
+        display: flex;
+        flex-wrap: wrap;
+        margin-left: 200px !important;
+        width: 930px;
+    }
+
+    .craft-item {
+        flex: 0 0 16%;
+        margin-bottom: 10px;
+    }
+</style>
+
+
+</body>
+</html>

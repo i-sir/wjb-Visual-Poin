@@ -1,0 +1,85 @@
+<include file="public@header"/>
+</head>
+<body>
+<div class="wrap">
+    <ul class="nav nav-tabs">
+        <li><a href="{:url('navigation/navigation_second_list',array('pid'=>$pid))}">列表</a></li>
+        <li class="active"><a>编辑</a></li>
+    </ul>
+    <form method="post" class="form-horizontal js-ajax-form margin-top-20"
+          action="{:url('navigation/navigation_second_editPost')}">
+
+        <div class="col-md-9">
+            <table class="table table-bordered">
+
+                <tr>
+                    <th style="width: 220px">对着陆最低标准的影响</th>
+                    <td>
+                        <input class="form-control" type="text" style="width:400px;" name="name" id="title"
+                               value="{$data.name}" placeholder="请输入对着陆最低标准的影响"/>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th >结果值</th>
+                    <td>
+                        <input class="form-control" type="text" style="width:400px;" name="value" id="title"
+                               value="{$data.value}" placeholder="请输入结果值"/>
+                    </td>
+                </tr>
+
+
+                <!--                <tr>-->
+                <!--                    <th style="width: 120px">对飞机标准的标准影响</th>-->
+                <!--                    <td>-->
+                <!--                        <input class="form-control" type="text" style="width:400px;" name="value2" id="title"-->
+                <!--                               value="" placeholder="请输入对飞机标准的标准影响"/>-->
+                <!--                    </td>-->
+                <!--                </tr>-->
+
+                <!--                <tr>-->
+                <!--                    <th>摘要</th>-->
+                <!--                    <td>-->
+                <!--                            <textarea class="form-control" name="summary" id="summary"-->
+                <!--                                      style="width: 47%; height: 100px;" placeholder="请填写摘要"></textarea>-->
+                <!--                    </td>-->
+                <!--                </tr>-->
+                <!--                <tr>-->
+                <!--                    <th>视频</th>-->
+                <!--                    <td>-->
+                <!--                        <input id="file-video" class="form-control" type="text" name="video_url"-->
+                <!--                               value="" placeholder="请上传视频文件" style="width: 200px;">-->
+                <!--                        <notempty name="item.video_url">-->
+                <!--                            <a id="file-video-preview" href="{:cmf_get_file_download_url($item.video_url)}"-->
+                <!--                               target="_blank">下载</a>-->
+                <!--                        </notempty>-->
+                <!--                        <a href="javascript:uploadOne('文件上传','#file-video','video');">上传</a>-->
+                <!--                        &lt;!&ndash; <input class="form-control" type="text" style="width:400px;" name="video_url" id="title"-->
+                <!--                               required value="" placeholder="请输入视频vid"  /> &ndash;&gt;-->
+                <!--                    </td>-->
+                <!--                </tr>-->
+
+
+            </table>
+        </div>
+
+        <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-10">
+                <input type="hidden" name="pid" value="{$pid}">
+                <input type="hidden" name="id" value="{$data.id}">
+                <button type="submit" class="btn btn-primary js-ajax-submit">{:lang('SAVE')}</button>
+                <a class="btn btn-default" href="javascript:history.back(-1);">{:lang('BACK')}</a>
+            </div>
+        </div>
+
+
+    </form>
+</div>
+
+</body>
+</html>
+<script src="__STATIC__/js/admin.js"></script>
+
+
+
+

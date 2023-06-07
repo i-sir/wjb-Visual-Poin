@@ -1,0 +1,116 @@
+<include file="public@header"/>
+</head>
+<body>
+<div class="wrap">
+    <ul class="nav nav-tabs">
+        <li><a href="{:url('exam/question_list',array('exam_id'=>$exam_id))}">题库管理</a></li>
+        <li class="active"><a href="{:url('exam/add_question',array('exam_id'=>$exam_id))}">添加题库</a></li>
+    </ul>
+    <form method="post" class="form-horizontal js-ajax-form margin-top-20" action="{:url('exam/add_question')}">
+
+        <div class="form-group">
+            <label for="input-name" class="col-sm-2 control-label">问题</label>
+            <div class="col-md-6 col-sm-10">
+                <input type="text" class="form-control" id="input-name" name="question" placeholder="请输入问题">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="input-name" class="col-sm-2 control-label">选项1</label>
+            <div class="col-md-6 col-sm-10">
+                <input type="text" class="form-control" id="input-name" name="option1" placeholder="请输入选项1">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-name" class="col-sm-2 control-label">选项2</label>
+            <div class="col-md-6 col-sm-10">
+                <input type="text" class="form-control" id="input-name" name="option2" placeholder="请输入选项2">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-name" class="col-sm-2 control-label">选项3</label>
+            <div class="col-md-6 col-sm-10">
+                <input type="text" class="form-control" id="input-name" name="option3" placeholder="请输入选项3">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-name" class="col-sm-2 control-label">选项4</label>
+            <div class="col-md-6 col-sm-10">
+                <input type="text" class="form-control" id="input-name" name="option4" placeholder="请输入选项4">
+            </div>
+        </div>
+<!--        <div class="form-group">-->
+<!--            <label for="input-name" class="col-sm-2 control-label">选项5</label>-->
+<!--            <div class="col-md-6 col-sm-10">-->
+<!--                <input type="text" class="form-control" id="input-name" name="option5" placeholder="请输入选项5">-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        <div class="form-group">-->
+<!--            <label for="input-name" class="col-sm-2 control-label">选项6</label>-->
+<!--            <div class="col-md-6 col-sm-10">-->
+<!--                <input type="text" class="form-control" id="input-name" name="option6" placeholder="请输入选项6">-->
+<!--            </div>-->
+<!--        </div>-->
+
+
+        <div class="form-group">
+            <label for="input-name" class="col-sm-2 control-label">分值1</label>
+            <div class="col-md-6 col-sm-10">
+                <input type="text" class="form-control" id="input-name" name="score1" placeholder="请输入分值1">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-name" class="col-sm-2 control-label">分值2</label>
+            <div class="col-md-6 col-sm-10">
+                <input type="text" class="form-control" id="input-name" name="score2" placeholder="请输入分值2">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-name" class="col-sm-2 control-label">分值3</label>
+            <div class="col-md-6 col-sm-10">
+                <input type="text" class="form-control" id="input-name" name="score3" placeholder="请输入分值3">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-name" class="col-sm-2 control-label">分值4</label>
+            <div class="col-md-6 col-sm-10">
+                <input type="text" class="form-control" id="input-name" name="score4" placeholder="请输入分值4">
+            </div>
+        </div>
+<!--        <div class="form-group">-->
+<!--            <label for="input-name" class="col-sm-2 control-label">分值5</label>-->
+<!--            <div class="col-md-6 col-sm-10">-->
+<!--                <input type="text" class="form-control" id="input-name" name="score5" placeholder="请输入分值5">-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        <div class="form-group">-->
+<!--            <label for="input-name" class="col-sm-2 control-label">分值6</label>-->
+<!--            <div class="col-md-6 col-sm-10">-->
+<!--                <input type="text" class="form-control" id="input-name" name="score6" placeholder="请输入分值6">-->
+<!--            </div>-->
+<!--        </div>-->
+
+        <!--        <div class="form-group">-->
+        <!--            <label for="input-name" class="col-sm-2 control-label">答案</label>-->
+        <!--            <div class="col-md-6 col-sm-10">-->
+        <!--                <select name="answer" class="form-control">-->
+        <!--                    <option value="1">选项1</option>-->
+        <!--                    <option value="2">选项2</option>-->
+        <!--                    <option value="3">选项3</option>-->
+        <!--                    <option value="4">选项4</option>-->
+        <!--                </select>-->
+        <!--            </div>-->
+        <!--        </div>-->
+
+        <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-10">
+                <input type="hidden" name="exam_id" value="{$exam_id}">
+                <button type="submit" class="btn btn-primary js-ajax-submit">{:lang('ADD')}</button>
+                <a class="btn btn-default" href="{:url('exam/question_list',array('exam_id'=>$exam_id))}">{:lang('BACK')}</a>
+            </div>
+        </div>
+    </form>
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<include file="public@header"/>
+</head>
+<body>
+<div class="wrap">
+    <ul class="nav nav-tabs">
+        <li><a href='{:url("Malfunction/index")}'>{:lang('列表')}</a></li>
+        <li class="active"><a>编辑</a></li>
+    </ul>
+    <form method="post" class="form-horizontal js-ajax-form margin-top-20"
+          action="{:url('Malfunction/EditPost')}">
+
+        <div class="col-md-9">
+            <table class="table table-bordered">
+
+                <tr>
+                    <th style="width: 120px">设备故障或降级</th>
+                    <td>
+                        <input class="form-control" type="text" style="width:400px;" name="value1" id="title"
+                               value="{$data.value1}" placeholder="请输入设备故障或降级"/>
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <th style="width: 120px">对飞机标准的标准影响</th>
+                    <td>
+                        <input class="form-control" type="text" style="width:400px;" name="value2" id="title"
+                               value="{$data.value2}" placeholder="请输入对飞机标准的标准影响"/>
+                    </td>
+                </tr>
+
+            </table>
+        </div>
+
+
+        <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-10">
+                <input type="hidden" name="id" value="{$data.id}"/>
+                <button type="submit" class="btn btn-primary js-ajax-submit">{:lang('SAVE')}</button>
+                <a class="btn btn-default" href="javascript:history.back(-1);">{:lang('BACK')}</a>
+            </div>
+        </div>
+
+
+    </form>
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+<script type="text/javascript" src="__STATIC__/js/admin.js"></script>
+<script type="text/javascript">
+    //编辑器路径定义
+    var editorURL = GV.WEB_ROOT;
+</script>
+<script type="text/javascript" src="__STATIC__/js/ueditor/ueditor.config.js"></script>
+<script type="text/javascript" src="__STATIC__/js/ueditor/ueditor.all.min.js"></script>
+<script type="text/javascript">
+    $(function () {
+
+        editorcontent = new baidu.editor.ui.Editor();
+        editorcontent.render('content');
+        try {
+            editorcontent.sync();
+        } catch (err) {
+        }
+
+        $('.btn-cancel-thumbnail').click(function () {
+            $('#thumbnail-preview').attr('src', '__TMPL__/public/assets/images/default-thumbnail.png');
+            $('#thumbnail').val('');
+        });
+
+    });
+</script>
+</body>
+</html>
+
+
+

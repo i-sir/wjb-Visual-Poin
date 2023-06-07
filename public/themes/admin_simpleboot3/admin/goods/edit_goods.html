@@ -1,0 +1,159 @@
+<include file="public@header"/>
+</head>
+<body>
+<div class="wrap">
+    <ul class="nav nav-tabs">
+        <li><a href="{:url('goods/find_goods')}">所有商品</a></li>
+        <li class="active"><a>编辑</a></li>
+    </ul>
+    <form method="post" class="form-horizontal js-ajax-form margin-top-20" action="{:url('goods/goodsEditPost')}">
+
+
+        <div class="row">
+            <div class="col-md-9">
+                <table class="table table-bordered">
+
+
+                    <tr>
+                        <th>分类<span class="form-required">*</span></th>
+                        <td>
+                            <select class="form-control" name="classify_id">
+                                <foreach name="category_list" item="vo">
+                                    <option value="{$vo.id}"
+                                    <if condition="$vo.id eq $item['classify_id']">selected</if>
+                                    >{$vo.name}</option>
+                                </foreach>
+                            </select>
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <th>标题<span class="form-required">*</span></th>
+                        <td>
+                            <input class="form-control" type="text" required style="width:400px;" name="name"
+                                   id="name"
+                                   value="{$item.name}" placeholder="请输入标题"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>介绍</th>
+                        <td>
+                            <textarea class="form-control" name="recommend" id="recommend"
+                                      style="width: 47%; height: 100px;"
+                                      placeholder="请填写介绍">{$item.recommend}</textarea>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>积分<span class="form-required">*</span></th>
+                        <td>
+                            <input class="form-control" type="number" min="1" style="width:400px;" name="jifen"
+                                   id="jifen" value="{$item.jifen}" required placeholder="请输入所需支付积分"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>库存<span class="form-required">*</span></th>
+                        <td>
+                            <input class="form-control" type="number" min="1" style="width:400px;" name="stock"
+                                   id="stock"
+                                   value="{$item.stock}" required placeholder="请输入库存"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>销量<span class="form-required">*</span></th>
+                        <td>
+                            <input class="form-control" type="number" style="width:400px;" name="sales" id="sales"
+                                   value="{$item.sales}" min="1" required placeholder="请输入销量"/>
+                        </td>
+                    </tr>
+
+                    <tr style="width: 150px;">
+                        <th>排序<span class="form-required">*</span></th>
+                        <td>
+                            <input class="form-control" type="number" style="width:400px;" name="list_order"
+                                   id="list_order" value="{$item.list_order}" min="1" required placeholder="请输入排序"/>
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <th>内容</th>
+                        <td>
+                            <script type="text/plain" id="content" name="post">{$item.post}</script>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="col-md-3">
+                <table class="table table-bordered">
+                    <tr>
+                        <th><b>缩略图 </b>
+                            <p style="font-size: 4px">建议尺寸750*400</p></th>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div style="text-align: center;">
+                                <input type="hidden" name="thumb" id="thumb" value="{$item.thumb}">
+                                <a href="javascript:uploadOneImage('图片上传','#thumb');">
+                                    <if condition="empty($item.thumb)">
+                                        <img src="__TMPL__/public/assets/images/default-thumbnail.png"
+                                             id="thumb-preview"
+                                             width="135" style="cursor: pointer"/>
+                                        <else/>
+                                        <img src="{:cmf_get_image_preview_url($item.thumb)}"
+                                             id="thumb-preview"
+                                             width="135" style="cursor: pointer"/>
+                                    </if>
+                                </a>
+                                <input type="button" class="btn btn-sm"
+                                       onclick="$('#thumb-preview').attr('src','__TMPL__/public/assets/images/default-thumbnail.png');$('#thumb').val('');return false;"
+                                       value="取消图片">
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-10">
+                <input type="hidden" name="id" value="{$item.id}">
+                <button type="submit" class="btn btn-primary js-ajax-submit">{:lang('SAVE')}</button>
+                <a class="btn btn-default" href="{:url('goods/find_goods')}">{:lang('BACK')}</a>
+            </div>
+        </div>
+    </form>
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+<script type="text/javascript">
+    //编辑器路径定义
+    var editorURL = GV.WEB_ROOT;
+</script>
+<script type="text/javascript" src="__STATIC__/js/ueditor/ueditor.config.js"></script>
+<script type="text/javascript" src="__STATIC__/js/ueditor/ueditor.all.min.js"></script>
+<script type="text/javascript">
+    $(function () {
+
+        editorcontent = new baidu.editor.ui.Editor();
+        editorcontent.render('content');
+        try {
+            editorcontent.sync();
+        } catch (err) {
+        }
+
+        $('.btn-cancel-thumbnail').click(function () {
+            $('#thumbnail-preview').attr('src', '__TMPL__/public/assets/images/default-thumbnail.png');
+            $('#thumbnail').val('');
+        });
+
+    });
+
+
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<include file="public@header"/>
+</head>
+<body>
+<div class="wrap js-check-wrap">
+    <ul class="nav nav-tabs">
+        <li class="active"><a href="{:url('member/index')}">所有会员</a></li>
+    </ul>
+    <form class="well form-inline margin-top-20" method="get" action="{:url('member/index')}">
+
+        <!-- 区域:
+        <select name="area" class="form-control">
+            <option value="">请选择区域</option>
+            <foreach name="areaSettings" item="vo">
+                <option value="{$vo}" <if condition="$vo eq $params['area']"> selected </if> >{$vo}</option>
+            </foreach>
+        </select>
+        &nbsp;&nbsp;&nbsp;&nbsp; -->
+        关键字:
+        <input type="text" class="form-control" name="keyword" style="width: 220px;"
+               value="{:input('request.keyword/s','')}" placeholder="请输入姓名或手机号">
+
+        <input type="submit" class="btn btn-primary" value="搜索"/>
+        <a class="btn btn-danger" href="{:url('member/index')}">清空</a>
+    </form>
+    <table class="table table-hover table-bordered margin-top-20">
+        <thead>
+        <tr>
+            <th width="50">ID</th>
+            <th>昵称/头像</th>
+            <th>姓名</th>
+            <th>手机号</th>
+<!--            <th>会员等级</th>-->
+            <!-- <th>会员状态</th> -->
+            <!-- <th>积分</th> -->
+<!--            <th>余额收益</th>-->
+<!--            <th>邀请者</th>-->
+<!--            <th>收货地址</th>-->
+
+            <!-- <th>是否缴纳押金</th> -->
+            <!-- <th>所属部门</th>
+            <th>职位</th>
+            <th>身份</th> -->
+            <!-- <th>是否授权</th> -->
+<!--            <th>备注</th>-->
+<!--            <th>状态</th>-->
+            <th>注册日期</th>
+
+            <th width="250">{:lang('ACTIONS')}</th>
+        </tr>
+        </thead>
+        <tbody>
+        <php>
+            $level_list = array("默认会员","白金会员","钻石会员");
+        </php>
+        <foreach name="list" item="vo">
+            <tr>
+                <td>{$vo.id}</td>
+                <td>
+                    <img src="{$vo.avatar}" style="width:30px;height:30px;border-radius:30px;">
+                    {$vo.nickname}
+                </td>
+
+                <td>{$vo.username}</td>
+                <td>{$vo.mobile}</td>
+<!--                <td>{$level_list[$vo.level]}</td>-->
+                <!-- <td>{$vo.jifen}</td> -->
+<!--                <td>{$vo.balance}</td>-->
+
+<!--                <td>{$vo.pname}</td>-->
+<!--                <td>{$vo.province}{$vo.city}{$vo.area}{$vo.address}</td>-->
+
+                <!-- <td>
+                    <if condition="$vo['is_deposit'] eq 1">
+                        已缴纳
+                    <else />
+                        否
+                    </if>
+
+                </td> -->
+
+<!--                <td>{$vo.remark}</td>-->
+
+
+<!--                <td>-->
+<!--                    <if condition="$vo['status'] eq 1">-->
+<!--                        未激活-->
+<!--                        <else/>-->
+<!--                        已激活-->
+<!--                    </if>-->
+
+<!--                </td>-->
+
+
+                <td>{:date("Y-m-d H:i:s",$vo['createtime'])}</td>
+
+                <td>
+
+<!--                    <if condition="$vo['status'] eq 1">-->
+<!--                        <a class="btn btn-xs btn-primary js-ajax-delete" data-msg="确认激活？"-->
+<!--                           href="{:url('member/update_status',array('id'=>$vo['id'],'status'=>2))}">激活</a>-->
+<!--                        <else/>-->
+<!--                        <a class="btn btn-xs btn-primary js-ajax-delete" data-msg="取消激活？"-->
+<!--                           href="{:url('member/update_status',array('id'=>$vo['id'],'status'=>1))}">取消激活</a>-->
+<!--                    </if>-->
+
+
+<!--                    <a class="btn btn-xs btn-primary"-->
+<!--                       href="javascript:parent.openIframeLayer('{:url('member/jifen_list',array('id'=>$vo['id']))}','{$vo.username}积分页面',{ area: ['880px', '600px'],});"-->
+<!--                    >积分</a>-->
+<!--                    <a class="btn btn-xs btn-primary"-->
+<!--                       href="javascript:parent.openIframeLayer('{:url('member/balance_list',array('id'=>$vo['id']))}','{$vo.username}充值页面',{ area: ['880px', '600px'],});"-->
+<!--                    >充值</a>-->
+                    <a class="btn btn-xs btn-primary" href="{:url('member/edit',array('id'=>$vo['id']))}">{:lang('EDIT')}</a>
+                    <a class="btn btn-xs btn-danger js-ajax-delete"
+                       href="{:url('member/delete',array('id'=>$vo['id']))}">{:lang('DELETE')}</a>
+                </td>
+            </tr>
+        </foreach>
+        </tbody>
+    </table>
+    <ul class="pagination">{$page|default=''}</ul>
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+</body>
+</html>

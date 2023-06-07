@@ -1,0 +1,61 @@
+<include file="public@header"/>
+</head>
+<body>
+<div class="wrap js-check-wrap">
+    <ul class="nav nav-tabs">
+        <li class="active"><a href='{:url("dictionaries/index")}'>列表</a>
+        </li>
+        <li class=""><a href='{:url("dictionaries/add")}'>添加</a>
+        </li>
+    </ul>
+
+
+    <form class="well form-inline margin-top-20" method="get" action="{:url('dictionaries/index')}">
+
+        关键字:
+        <input type="text" class="form-control" name="search" style="width: 180px;"
+               value="{:input('request.search/s','')}" placeholder="请输入{:lang('搜索关键字')}">
+
+        <input type="submit" class="btn btn-primary" value="搜索"/>
+        <a class="btn btn-danger" href='{:url("dictionaries/index")}'>清空</a>
+    </form>
+
+
+    <form method="post" class="js-ajax-form margin-top-20">
+
+        <table class="table table-hover table-bordered">
+            <thead>
+            <tr>
+                <th width="50">ID</th>
+                <th>英文</th>
+                <th>{:lang('中文')}</th>
+                <th>{:lang('操作')}</th>
+            </tr>
+            </thead>
+            <tbody>
+            <foreach name="data" item="vo">
+                <tr>
+                    <td>{$vo.id}</td>
+                    <td>{$vo.english}</td>
+                    <td>{$vo.chinese}</td>
+                    <td>
+                        <a class="btn btn-xs btn-primary"
+                           href='{:url("dictionaries/edit",array("id"=>$vo["id"]))}'>{:lang('编辑')}</a>
+
+                        <a class="btn btn-xs btn-primary js-ajax-delete"
+                           href='{:url("dictionaries/delete",array("id"=>$vo["id"]))}'>{:lang('DELETE')}</a>
+
+                    </td>
+                </tr>
+            </foreach>
+            </tbody>
+        </table>
+
+    </form>
+
+
+    <div class="pagination">{$page}</div>
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+</body>
+</html>

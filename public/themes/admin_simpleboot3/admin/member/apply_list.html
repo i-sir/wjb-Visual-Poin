@@ -1,0 +1,70 @@
+<include file="public@header" />
+</head>
+<body>
+	<div class="wrap js-check-wrap">
+		<ul class="nav nav-tabs">
+			<li class="active"><a href=#">提现申请记录</a></li>
+			<!-- <li><a href="{:url('shop/add')}">添加门店</a></li> -->
+		</ul>
+		<form class="well form-inline margin-top-20" method="get" action="{:url('member/apply_list')}">
+			<!-- 部门:
+			<select name="dept" class="form-control">
+				<option value="">请选择部门</option>
+				<foreach name="deptSettings" item="vo">
+					<option value="{$vo}"   <if condition="$vo eq $params['dept']"> selected </if> >{$vo}</option>
+				</foreach>
+			</select>
+			
+			&nbsp;&nbsp;&nbsp;&nbsp; -->
+            关键字:
+            <input type="text" class="form-control" name="keyword" style="width: 220px;" value="{:input('request.keyword/s','')}" placeholder="请输入关键字">
+            
+            <input type="submit" class="btn btn-primary" value="搜索" />
+            <a class="btn btn-danger" href="{:url('member/apply_list')}">清空</a>
+        </form>
+		<php>$status_msg = array("待转账","已转账");</php>
+
+		<table class="table table-hover table-bordered margin-top-20">
+			<thead>
+				<tr>
+					<th width="50">ID</th>
+					<th>姓名</th>
+					<th>联系电话</th>
+					<th>提现金额</th>
+					<th>支付宝账号</th>
+					<th>状态</th>
+
+					<!-- <th>所属部门</th>
+					<th>职位</th>
+					<th>身份</th> -->
+					<!-- <th>备注</th> -->
+					<!-- <th>链接</th>
+					<th>累计客户数</th> -->
+					<th width="300">{:lang('ACTIONS')}</th>
+				</tr>
+			</thead>
+			<tbody>
+				
+				<foreach name="list" item="vo">
+				<tr>
+					<td>{$vo.id}</td>
+					<td>{$vo.name}</td>
+					<td>{$vo.mobile}</td>
+					<td>{$vo.total_fee}</td>
+					<td>{$vo.account}</td>
+					<td>{$status_msg[$vo.status]}</td>
+					<td>
+						<if condition="$vo['status']  eq 0">
+							<a class="btn btn-xs btn-info js-ajax-delete" data-msg="确认已转账？" href="{:url('member/update_apply',array('id'=>$vo['id']))}">确认转账</a>
+						</if>
+                        <a class="btn btn-xs btn-danger js-ajax-delete" href="{:url('member/delete_apply',array('id'=>$vo['id']))}">{:lang('DELETE')}</a>
+                    </td>
+				</tr>
+				</foreach>
+			</tbody>
+		</table>
+		<ul class="pagination">{$page|default=''}</ul>
+	</div>
+	<script src="__STATIC__/js/admin.js"></script>
+</body>
+</html>

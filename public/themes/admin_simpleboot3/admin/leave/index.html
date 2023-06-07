@@ -1,0 +1,60 @@
+<include file="public@header"/>
+</head>
+<body>
+<div class="wrap js-check-wrap">
+    <ul class="nav nav-tabs">
+        <li class="active"><a href='{:url("leave/index")}'>{:lang('协议列表')}</a>
+        </li>
+<!--        <li class=""><a href='{:url("excel/leave_export")}'>{:lang('导出')}</a>-->
+<!--        </li>-->
+    </ul>
+
+    <form method="post" class="js-ajax-form margin-top-20">
+
+        <table class="table table-hover table-bordered">
+            <thead>
+            <tr>
+                <th width="80">ID</th>
+                <th width="80">{:lang('用户ID')}</th>
+                <th>{:lang('用户')}</th>
+                <th>{:lang('理财师')}</th>
+                <th>{:lang('手机号')}</th>
+                <th>{:lang('留言内容')}</th>
+                <th>{:lang('操作')}</th>
+            </tr>
+            </thead>
+            <tbody>
+            <foreach name="data" item="vo">
+                <tr>
+                    <td>{$vo.id}</td>
+                    <td>
+                        <p>{$vo.user_info.id}</p>
+                    </td>
+                    <td>
+                        <img src="{$vo.user_info.avatar}" style="width:30px;height:30px;border-radius:30px;">
+                        {$vo.user_info.username}
+                    </td>
+                    <td>{$vo.management_username}</td>
+                    <td>{$vo.mobile}</td>
+                    <td>{$vo.content|mb_substr=0,20}</td>
+                    <td>
+                        <a class="btn btn-xs btn-primary"
+                           href='{:url("leave/edit",array("id"=>$vo["id"]))}'>{:lang('查看')}</a>
+
+                        <a class="btn btn-xs btn-primary js-ajax-delete"
+                           href='{:url("leave/delete",array("id"=>$vo["id"]))}'>{:lang('DELETE')}</a>
+
+                    </td>
+                </tr>
+            </foreach>
+            </tbody>
+        </table>
+
+    </form>
+
+
+    <div class="pagination">{$page}</div>
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+</body>
+</html>

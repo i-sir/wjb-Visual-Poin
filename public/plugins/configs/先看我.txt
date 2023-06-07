@@ -1,0 +1,58 @@
+
+
+
+
+
+打开文件
+vendor/thinkcmf/cmf/src/common.php
+
+
+加入俩个函数
+
+
+
+
+/**
+ * 获取 配置 信息
+ * @param string $name 名字
+ * @return array
+ */
+
+function cmf_config($name)
+{
+    $config = Db::name('config')->where('name', '=', $name)->find();
+    if ($config) {
+        $config['value'] = unserialize($config['value']);
+        $config['data']  = unserialize($config['data']);
+        return $config;
+    } else {
+        return null;
+    }
+}
+
+
+/**
+ * 获取 配置 信息
+ * @param string $groupid 组别 
+ * @return array
+ */
+function cmf_config_all($groupid = 1)
+{
+    $config = Db::name('config')->where(['groupid' => $groupid])->order("listorder")->select()->toArray();
+    if ($config) {
+        foreach ($config as &$item) {
+            $item['value'] = unserialize($item['value']);
+            $item['data']  = unserialize($item['data']);
+        }
+    }
+    return $config;
+}
+
+
+
+
+
+
+
+
+

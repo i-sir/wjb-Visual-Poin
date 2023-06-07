@@ -1,0 +1,27 @@
+<include file="public@header"/>
+</head>
+<body>
+	<div class="wrap">
+		<ul class="nav nav-tabs">
+			<li ><a href="{:url('message_comment/index')}">所有评论</a></li>
+			<li class="active"><a href="#">回复评论</a></li>
+		</ul>
+		<form method="post" class="form-horizontal js-ajax-form margin-top-20" action="{:url('message_comment/reply')}">
+			<div class="form-group">
+				<label for="input-name" class="col-sm-2 control-label">回复内容<span class="form-required">*</span></label>
+				<div class="col-md-6 col-sm-10">
+					<textarea class="form-control" name="reply">{$item.reply}</textarea>
+				</div>
+			</div>
+		
+			<div class="form-group">
+				<div class="col-sm-offset-2 col-sm-10">
+					<input type="hidden" name="id" value="{$item.id}">
+					<button type="submit" class="btn btn-primary js-ajax-submit">{:lang('SAVE')}</button>
+				</div>
+			</div>
+		</form>
+	</div>
+	<script src="__STATIC__/js/admin.js"></script>
+</body>
+</html>

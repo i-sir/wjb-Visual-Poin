@@ -1,0 +1,179 @@
+<include file="public@header"/>
+</head>
+<body>
+<div class="wrap js-check-wrap">
+    <ul class="nav nav-tabs">
+        <li><a href="{:url('project/index')}">所有项目</a></li>
+        <li class="active"><a href="{:url('project/add')}">添加项目</a></li>
+    </ul>
+    <form action="{:url('project/addPost')}" method="post" class="form-horizontal js-ajax-form margin-top-20">
+        <div class="row">
+            <div class="col-md-9">
+                <table class="table table-bordered">
+
+                    <!--                    <tr>-->
+                    <!--                        <th>分类<span class="form-required">*</span></th>-->
+                    <!--                        <td>-->
+                    <!--                            <select class="form-control" name="cate_id" >-->
+                    <!--                                <foreach name="category_list" item="vo">-->
+                    <!--                                    <option value="{$vo.id}"  >{$vo.name}</option>-->
+                    <!--                                </foreach>-->
+                    <!--                            </select>-->
+                    <!--                        </td>-->
+                    <!--                    </tr>-->
+
+                    <tr>
+                        <th style="width:100px;">标题</th>
+                        <td>
+                            <input class="form-control" type="text" style="width:400px;" name="title" id="title"
+                                   value="" placeholder="请输入标题"/>
+                        </td>
+                    </tr>
+
+                    <!--                    <tr>-->
+                    <!--                        <th>摘要</th>-->
+                    <!--                        <td>-->
+                    <!--                            <textarea class="form-control" name="summary" id="summary"-->
+                    <!--                                      style="width: 47%; height: 100px;" placeholder="请填写摘要"></textarea>-->
+                    <!--                        </td>-->
+                    <!--                    </tr>-->
+
+                    <tr>
+                        <th>开始时间</th>
+                        <td>
+                            <input class="form-control js-datetime" required name="createtime" id="createtime"
+                                   style="width:400px;" placeholder="请填写开始时间"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>地址</th>
+                        <td>
+                            <input class="form-control" type="text" style="width:400px;" name="address" id="title"
+                                   value="" placeholder="请输入地址"/>
+                        </td>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>x轮融资</th>
+                        <td>
+                            <input class="form-control" type="text" style="width:400px;" name="a_wheel" id="x_wheel"
+                                   value="" placeholder="请输入x轮融资"/>
+                        </td>
+                    </tr>
+                    <!--                    <tr>-->
+                    <!--                        <th>b轮融资</th>-->
+                    <!--                        <td>-->
+                    <!--                            <input class="form-control" type="text" style="width:400px;" name="b_wheel" id="b_wheel"-->
+                    <!--                                   value="" placeholder="请输入b轮融资"/>-->
+                    <!--                        </td>-->
+                    <!--                    </tr>-->
+                    <!--                    <tr>-->
+                    <!--                        <th>c轮融资</th>-->
+                    <!--                        <td>-->
+                    <!--                            <input class="form-control" type="text" style="width:400px;" name="c_wheel" id="x_wheel"-->
+                    <!--                                   value="" placeholder="请输入c轮融资"/>-->
+                    <!--                        </td>-->
+                    <!--                    </tr>-->
+                    <tr>
+                        <th>融资金额</th>
+                        <td>
+                            <input class="form-control" type="text" style="width:400px;" name="financing" id="title"
+                                   value="" placeholder="请输入融资金额"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>负盈率</th>
+                        <td>
+                            <input class="form-control" type="text" style="width:400px;" name="floatingProfitratio"
+                                   id="title"
+                                   value="" placeholder="请输入负盈率"/>
+                        </td>
+                    </tr>
+
+
+                    <!--                    <tr>-->
+                    <!--                        <th>视频</th>-->
+                    <!--                        <td>-->
+                    <!--                            <input id="file-video" class="form-control" type="text" name="video_url"-->
+                    <!--                            value="" placeholder="请上传视频文件" style="width: 200px;">-->
+                    <!--                            <notempty name="item.video_url">-->
+                    <!--                                <a id="file-video-preview" href="{:cmf_get_file_download_url($ite.video_url)}"-->
+                    <!--                                    target="_blank">下载</a>-->
+                    <!--                            </notempty>-->
+                    <!--                            <a href="javascript:uploadOne('文件上传','#file-video','video');">上传</a>-->
+                    <!--                            &lt;!&ndash; <input class="form-control" type="text" style="width:400px;" name="video_url" id="title"-->
+                    <!--                                   required value="" placeholder="请输入视频vid"  /> &ndash;&gt;-->
+                    <!--                        </td>-->
+                    <!--                    </tr>-->
+
+
+                    <tr>
+                        <th>内容</th>
+                        <td>
+                            <script type="text/plain" id="content" name="post">{$item.post}</script>
+                        </td>
+                    </tr>
+
+                </table>
+            </div>
+            <div class="col-md-3">
+                <table class="table table-bordered">
+                    <tr>
+                        <th><b>缩略图 </b>
+                            <p style="font-size: 4px">建议尺寸750*400</p></th>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div style="text-align: center;">
+                                <input type="hidden" name="thumb" id="thumb" value="">
+                                <a href="javascript:uploadOneImage('图片上传','#thumb');">
+                                    <img src="__TMPL__/public/assets/images/default-thumbnail.png" id="thumb-preview"
+                                         width="135" style="cursor: hand"/>
+                                </a>
+                                <input type="button" class="btn btn-sm"
+                                       onclick="$('#thumb-preview').attr('src','__TMPL__/public/assets/images/default-thumbnail.png');$('#thumb').val('');return false;"
+                                       value="取消图片">
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-10">
+                <button type="submit" class="btn btn-primary js-ajax-submit">{:lang('ADD')}</button>
+                <a class="btn btn-default" href="{:url('project/index')}">{:lang('BACK')}</a>
+            </div>
+        </div>
+    </form>
+</div>
+<script type="text/javascript" src="__STATIC__/js/admin.js"></script>
+<script type="text/javascript">
+    //编辑器路径定义
+    var editorURL = GV.WEB_ROOT;
+</script>
+<script type="text/javascript" src="__STATIC__/js/ueditor/ueditor.config.js"></script>
+<script type="text/javascript" src="__STATIC__/js/ueditor/ueditor.all.min.js"></script>
+<script type="text/javascript">
+    $(function () {
+
+        editorcontent = new baidu.editor.ui.Editor();
+        editorcontent.render('content');
+        try {
+            editorcontent.sync();
+        } catch (err) {
+        }
+
+        $('.btn-cancel-thumbnail').click(function () {
+            $('#thumbnail-preview').attr('src', '__TMPL__/public/assets/images/default-thumbnail.png');
+            $('#thumbnail').val('');
+        });
+
+    });
+
+
+</script>
+</body>
+</html>

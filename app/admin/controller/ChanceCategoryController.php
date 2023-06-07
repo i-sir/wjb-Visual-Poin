@@ -1,0 +1,74 @@
+<?php
+
+namespace app\admin\controller;
+
+use app\admin\model\SlideModel;
+use cmf\controller\AdminBaseController;
+use think\facade\Db;
+
+/**
+ * 商业机会 分类管理
+ */
+class ChanceCategoryController extends AdminBaseController
+{
+    /**
+     * 公共
+     */
+    protected function initialize()
+    {
+        $this->WhereDeleteTime = [['deletetime', '=', 0]];
+    }
+
+    public function index()
+    {
+        $list = Db::name("enterprise_category")->select();
+        $this->assign('list', $list);
+        return $this->fetch();
+    }
+
+
+    public function add()
+    {
+        return $this->fetch();
+    }
+
+
+    public function addPost()
+    {
+        $data = $this->request->param();
+
+        Db::name("enterprise_category")->insert($data);
+
+        $this->success("添加成功！", url("chance_category/index"));
+    }
+
+
+    public function edit()
+    {
+        $id = $this->request->param('id');
+
+        $result = Db::name("enterprise_category")->where('id', $id)->find();
+        $this->assign('item', $result);
+        return $this->fetch();
+    }
+
+
+    public function editPost()
+    {
+        $data = $this->request->param();
+
+        Db::name("enterprise_category")->update($data);
+        $this->success("保存成功！", url("chance_category/index"));
+    }
+
+
+    public function delete()
+    {
+        $id = $this->request->param('id', 0, 'intval');
+
+
+        $resultSlide = Db::name("enterprise_category")->where('id', $id)->delete();
+
+        $this->success("删除成功！", url("chance_category/index"));
+    }
+}

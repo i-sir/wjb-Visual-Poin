@@ -1,0 +1,165 @@
+<include file="public@header"/>
+
+<style>
+    .find {
+        margin-top: 7px;
+    }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+    <ul class="nav nav-tabs">
+        <li><a href='{:url("Harness/index")}'>{:lang('列表')}</a></li>
+        <li class="active"><a>查看</a></li>
+    </ul>
+    <form method="post" class="form-horizontal js-ajax-form margin-top-20"
+          action="{:url('Harness/EditPost')}">
+
+        <div class="col-md-9">
+            <table class="table table-bordered">
+
+
+                <div class="form-group">
+                    <label style="width: 220px" class="col-sm-2 control-label"> 登机证:</label>
+                    <div class="col-md-6 col-sm-10 find">
+                        {$data.boarding}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="width: 220px" class="col-sm-2 control-label"> 驾驶员执照:</label>
+                    <div class="col-md-6 col-sm-10 find">
+                        {$data.drive}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="width: 220px" class="col-sm-2 control-label"> 体检合格证:</label>
+                    <div class="col-md-6 col-sm-10 find">
+                        {$data.physical}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="width: 220px" class="col-sm-2 control-label"> 身份证:</label>
+                    <div class="col-md-6 col-sm-10 find">
+                        {$data.identity}
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <label style="width: 220px" class="col-sm-2 control-label"> 护照:</label>
+                    <div class="col-md-6 col-sm-10 find">
+                        {$data.passport}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="width: 220px" class="col-sm-2 control-label"> 耳机:</label>
+                    <div class="col-md-6 col-sm-10 find">
+                        {$data.headset}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="width: 220px" class="col-sm-2 control-label"> 手电:</label>
+                    <div class="col-md-6 col-sm-10 find">
+                        {$data.flashlight}
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <label style="width: 220px" class="col-sm-2 control-label"> 反光背心:</label>
+                    <div class="col-md-6 col-sm-10 find">
+                        {$data.shine}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="width: 220px" class="col-sm-2 control-label"> 纠正视力眼睛两副:</label>
+                    <div class="col-md-6 col-sm-10 find">
+                        {$data.glasses}
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <label style="width: 220px" class="col-sm-2 control-label"> EFB（数据有效、电量充足）:</label>
+                    <div class="col-md-6 col-sm-10 find">
+                        {$data.efb}
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label style="width: 220px" class="col-sm-2 control-label"> 过夜物品:</label>
+                    <div class="col-md-6 col-sm-10 find">
+                        {$data.liquid}
+                    </div>
+                </div>
+
+
+                <br>
+                <h4 style="margin-left: 120px;color: red">自定义标签:</h4>
+
+                <if condition="!empty($data['ext'])">
+
+                    <foreach name="data.ext" item="vo">
+                        <div class="form-group">
+                            <label style="width: 220px" class="col-sm-2 control-label"> {$vo.title}:</label>
+                            <div class="col-md-6 col-sm-10 find">
+                                {$vo.label}
+                            </div>
+                        </div>
+                    </foreach>
+
+
+                </if>
+
+
+            </table>
+        </div>
+
+
+        <!--        <div class="form-group">-->
+        <!--            <div class="col-sm-offset-2 col-sm-10">-->
+        <!--                <input type="hidden" name="id" value="{$data.id}"/>-->
+        <!--                <button type="submit" class="btn btn-primary js-ajax-submit">{:lang('SAVE')}</button>-->
+        <!--                <a class="btn btn-default" href="javascript:history.back(-1);">{:lang('BACK')}</a>-->
+        <!--            </div>-->
+        <!--        </div>-->
+
+
+    </form>
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+<script type="text/javascript" src="__STATIC__/js/admin.js"></script>
+<script type="text/javascript">
+    //编辑器路径定义
+    var editorURL = GV.WEB_ROOT;
+</script>
+<script type="text/javascript" src="__STATIC__/js/ueditor/ueditor.config.js"></script>
+<script type="text/javascript" src="__STATIC__/js/ueditor/ueditor.all.min.js"></script>
+<script type="text/javascript">
+    $(function () {
+
+        editorcontent = new baidu.editor.ui.Editor();
+        editorcontent.render('content');
+        try {
+            editorcontent.sync();
+        } catch (err) {
+        }
+
+        $('.btn-cancel-thumbnail').click(function () {
+            $('#thumbnail-preview').attr('src', '__TMPL__/public/assets/images/default-thumbnail.png');
+            $('#thumbnail').val('');
+        });
+
+    });
+</script>
+</body>
+</html>
+
+
+

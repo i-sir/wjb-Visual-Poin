@@ -1,0 +1,62 @@
+<include file="public@header"/>
+</head>
+<body>
+<div class="wrap">
+    <ul class="nav nav-tabs">
+        <li><a href="{:url('exam/score_list',array('exam_id'=>$exam_id))}">题库管理</a></li>
+        <li class="active"><a href="{:url('exam/add_score',array('exam_id'=>$exam_id))}">添加题库</a></li>
+    </ul>
+    <form method="post" class="form-horizontal js-ajax-form margin-top-20"
+          action="{:url('exam/edit_score',array('exam_id'=>$exam_id))}">
+
+        <div class="form-group">
+            <label for="input-name" class="col-sm-2 control-label">介绍<span class="form-required">*</span></label>
+            <div class="col-md-6 col-sm-10">
+                <input type="text" class="form-control" id="input-name" name="name" value="{$item.name}"
+                       placeholder="请输入介绍">
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            <label for="input-name" class="col-sm-2 control-label">最低分数<span class="form-required">*</span></label>
+            <div class="col-md-6 col-sm-10">
+                <input type="number" class="form-control" id="input-name" name="lowest" value="{$item.lowest}"
+                       placeholder="请输入最低分数">
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            <label for="input-name" class="col-sm-2 control-label">最高分数<span class="form-required">*</span></label>
+            <div class="col-md-6 col-sm-10">
+                <input type="number" class="form-control" id="input-name" name="tallest" value="{$item.tallest}"
+                       placeholder="请输入最高分数">
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            <label for="input-name" class="col-sm-2 control-label">结果<span class="form-required">*</span></label>
+            <div class="col-md-6 col-sm-10">
+                <input type="text" class="form-control" id="input-name" name="value" value="{$item.value}"
+                       placeholder="请输入结果值">
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-10">
+                <input type="hidden" name="id" value="{$item.id}">
+                <button type="submit" class="btn btn-primary js-ajax-submit">{:lang('SAVE')}</button>
+                <a class="btn btn-default"
+                   href="{:url('exam/score_list',array('exam_id'=>$exam_id))}">{:lang('BACK')}</a>
+            </div>
+        </div>
+
+
+    </form>
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+</body>
+</html>

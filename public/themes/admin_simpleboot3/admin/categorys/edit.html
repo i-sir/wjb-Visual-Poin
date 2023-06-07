@@ -1,0 +1,44 @@
+<include file="public@header"/>
+</head>
+<body>
+	<div class="wrap">
+		<ul class="nav nav-tabs">
+			<li ><a href="{:url('categorys/index')}">所有分类</a></li>
+			<li class="active"><a>编辑分类</a></li>
+		</ul>
+		<form method="post" class="form-horizontal js-ajax-form margin-top-20" action="{:url('categorys/editPost')}">
+
+			<div class="form-group">
+				<label for="input-name" class="col-sm-2 control-label">所属分类<span class="form-required">*</span></label>
+				<div class="col-md-6 col-sm-10">
+					<select class="form-control" name="pid">
+						<option value="0">一级菜单</option>
+						<foreach name="category_list" item="vo">
+							<option value="{$vo.id}"
+							<if condition="$item.pid eq $vo.id ">selected</if>
+							>{$vo.name}</option>
+						</foreach>
+					</select>
+				</div>
+			</div>
+
+
+			<div class="form-group">
+				<label for="input-name" class="col-sm-2 control-label">名称<span class="form-required">*</span></label>
+				<div class="col-md-6 col-sm-10">
+					<input type="text" class="form-control" id="input-name" name="name" value="{$item.name}">
+				</div>
+			</div>
+			
+			<div class="form-group">
+				<div class="col-sm-offset-2 col-sm-10">
+					<input type="hidden" name="id" value="{$item.id}">
+					<button type="submit" class="btn btn-primary js-ajax-submit">{:lang('SAVE')}</button>
+					<a class="btn btn-default" href="{:url('categorys/index')}">{:lang('BACK')}</a>
+				</div>
+			</div>
+		</form>
+	</div>
+	<script src="__STATIC__/js/admin.js"></script>
+</body>
+</html>

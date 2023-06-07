@@ -1,0 +1,216 @@
+<include file="public@header"/>
+</head>
+<body>
+<div class="wrap">
+    <ul class="nav nav-tabs">
+        <li><a href="{:url('investigate/find_investigate')}">列表</a></li>
+        <li class="active"><a>编辑</a></li>
+    </ul>
+    <form method="post" class="form-horizontal js-ajax-form margin-top-20"
+          action="{:url('investigate/investigateEditPost')}">
+
+
+        <div class="row">
+            <div class="col-md-9">
+                <table class="table table-bordered">
+
+                    <tr>
+                        <th>项目名称<span class="form-required">*</span></th>
+                        <td>
+                            <input class="form-control" type="text" required style="width:400px;" name="name"
+                                   id="name"
+                                   value="{$item.name}" placeholder="请输入项目名称"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>备注</th>
+                        <td>
+                            <textarea class="form-control" name="remark" id="remark" style="width: 47%; height: 100px;"
+                                      placeholder="请填写介绍">{$item.remark}</textarea>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>建设单位<span class="form-required">*</span></th>
+                        <td>
+                            <input class="form-control" type="text" style="width:400px;" name="construction"
+                                   id="construction" value="{$item.construction}" required placeholder="请输入建设单位"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>设计单位<span class="form-required">*</span></th>
+                        <td>
+                            <input class="form-control" type="text" style="width:400px;" name="design"
+                                   id="design" value="{$item.design}" required placeholder="请输入设计单位"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>技术服务机构<span class="form-required">*</span></th>
+                        <td>
+                            <input class="form-control" type="text" style="width:400px;" name="technology"
+                                   id="technology" value="{$item.technology}" required placeholder="请输入技术服务机构"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>联系人<span class="form-required">*</span></th>
+                        <td>
+                            <input class="form-control" type="text" style="width:400px;" name="username"
+                                   id="username" value="{$item.username}" required placeholder="请输入联系人"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>联系电话<span class="form-required">*</span></th>
+                        <td>
+                            <input class="form-control" type="text" style="width:400px;" name="mobile"
+                                   id="mobile" value="{$item.mobile}" required placeholder="请输入联系电话"/>
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <th>申请文件</th>
+                        <td>
+                            <input id="apply_file" class="form-control" type="text" name="apply_file"
+                                   value="{$item.apply_file}" style="width:400px;" placeholder="请上传申请文件"
+                                   style="width: 200px;">
+                            <notempty name="item.apply_file">
+                                <a id="file-apply_file-preview" href="{:cmf_get_file_download_url($item.apply_file)}"
+                                   target="_blank">下载</a>
+                            </notempty>
+                            <a href="javascript:uploadOne('文件上传','#apply_file','file');">上传</a>
+                            <!-- <input class="form-control" type="text" style="width:400px;" name="video_url" id="title"
+                                   required value="" placeholder="请输入视频vid"  /> -->
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <th>许可文件</th>
+                        <td>
+                            <input id="permission_file" class="form-control" style="width:400px;" type="text"
+                                   name="permission_file"
+                                   value="{$item.permission_file}" placeholder="请上传许可文件" style="width: 200px;">
+                            <notempty name="item.permission_file">
+                                <a id="file-permission_file-preview"
+                                   href="{:cmf_get_file_download_url($item.permission_file)}"
+                                   target="_blank">下载</a>
+                            </notempty>
+                            <a href="javascript:uploadOne('文件上传','#permission_file','file');">上传</a>
+                            <!-- <input class="form-control" type="text" style="width:400px;" name="video_url" id="title"
+                                   required value="" placeholder="请输入视频vid"  /> -->
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <th>技术文件</th>
+                        <td>
+                            <input id="technology_file" class="form-control" style="width:400px;" type="text"
+                                   name="technology_file"
+                                   value="{$item.technology_file}" placeholder="请上传技术文件" style="width: 200px;">
+                            <notempty name="item.technology_file">
+                                <a id="file-technology_file-preview"
+                                   href="{:cmf_get_file_download_url($item.technology_file)}"
+                                   target="_blank">下载</a>
+                            </notempty>
+                            <a href="javascript:uploadOne('文件上传','#technology_file','file');">上传</a>
+                            <!-- <input class="form-control" type="text" style="width:400px;" name="video_url" id="title"
+                                   required value="" placeholder="请输入视频vid"  /> -->
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <th>消防文件</th>
+                        <td>
+                            <input id="fire_file" class="form-control" type="text" style="width:400px;" name="fire_file"
+                                   value="{$item.fire_file}" placeholder="请上传消防文件" style="width: 200px;">
+                            <notempty name="item.fire_file">
+                                <a id="file-fire_file-preview" href="{:cmf_get_file_download_url($item.fire_file)}"
+                                   target="_blank">下载</a>
+                            </notempty>
+                            <a href="javascript:uploadOne('文件上传','#fire_file','file');">上传</a>
+                            <!-- <input class="form-control" type="text" style="width:400px;" name="video_url" id="title"
+                                   required value="" placeholder="请输入视频vid"  /> -->
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <th>施工文件</th>
+                        <td>
+                            <input id="construction_file" class="form-control" type="text" style="width:400px;"
+                                   name="construction_file" value="{$item.construction_file}" placeholder="请上传施工文件"
+                                   style="width: 200px;">
+                            <notempty name="item.construction_file">
+                                <a id="file-construction_file-preview"
+                                   href="{:cmf_get_file_download_url($item.construction_file)}"
+                                   target="_blank">下载</a>
+                            </notempty>
+                            <a href="javascript:uploadOne('文件上传','#construction_file','file');">上传</a>
+                            <!-- <input class="form-control" type="text" style="width:400px;" name="video_url" id="title"
+                                   required value="" placeholder="请输入视频vid"  /> -->
+                        </td>
+                    </tr>
+
+
+                    <!--                    <tr style="width: 150px;">-->
+                    <!--                        <th>排序<span class="form-required">*</span></th>-->
+                    <!--                        <td>-->
+                    <!--                            <input class="form-control" type="number" style="width:400px;" name="list_order"-->
+                    <!--                                   id="list_order" value="{$item.list_order}" min="1" required placeholder="请输入排序"/>-->
+                    <!--                        </td>-->
+                    <!--                    </tr>-->
+
+
+                </table>
+            </div>
+
+            <!--            <div class="col-md-3">-->
+            <!--                <table class="table table-bordered">-->
+            <!--                    <tr>-->
+            <!--                        <th><b>缩略图 </b>-->
+            <!--                            <p style="font-size: 4px">建议尺寸750*400</p></th>-->
+            <!--                    </tr>-->
+            <!--                    <tr>-->
+            <!--                        <td>-->
+            <!--                            <div style="text-align: center;">-->
+            <!--                                <input type="hidden" name="thumb" id="thumb" value="{$item.thumb}">-->
+            <!--                                <a href="javascript:uploadOneImage('图片上传','#thumb');">-->
+            <!--                                    <if condition="empty($item.thumb)">-->
+            <!--                                        <img src="__TMPL__/public/assets/images/default-thumbnail.png"-->
+            <!--                                             id="thumb-preview"-->
+            <!--                                             width="135" style="cursor: pointer"/>-->
+            <!--                                        <else/>-->
+            <!--                                        <img src="{:cmf_get_image_preview_url($item.thumb)}"-->
+            <!--                                             id="thumb-preview"-->
+            <!--                                             width="135" style="cursor: pointer"/>-->
+            <!--                                    </if>-->
+            <!--                                </a>-->
+            <!--                                <input type="button" class="btn btn-sm"-->
+            <!--                                       onclick="$('#thumb-preview').attr('src','__TMPL__/public/assets/images/default-thumbnail.png');$('#thumb').val('');return false;"-->
+            <!--                                       value="取消图片">-->
+            <!--                            </div>-->
+            <!--                        </td>-->
+            <!--                    </tr>-->
+            <!--                </table>-->
+            <!--            </div>-->
+
+        </div>
+
+
+        <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-10">
+                <input type="hidden" name="id" value="{$item.id}">
+                <button type="submit" class="btn btn-primary js-ajax-submit">{:lang('SAVE')}</button>
+                <a class="btn btn-default" href="{:url('investigate/find_investigate')}">{:lang('BACK')}</a>
+            </div>
+        </div>
+    </form>
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+
+
+</body>
+</html>

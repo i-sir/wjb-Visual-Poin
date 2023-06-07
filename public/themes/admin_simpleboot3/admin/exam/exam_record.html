@@ -1,0 +1,41 @@
+<include file="public@header"/>
+</head>
+<body>
+<div class="wrap js-check-wrap">
+    <ul class="nav nav-tabs">
+        <li class="active"><a>答题结果</a></li>
+
+    </ul>
+
+    <table class="table table-hover table-bordered margin-top-20">
+        <thead>
+        <tr>
+            <!--            <th width="50">ID</th>-->
+            <th>题目名称</th>
+            <th>选择内容</th>
+            <!--            <th>用户姓名</th>-->
+            <th>问卷得分</th>
+            <!--            <th>答题时间</th>-->
+        </tr>
+        </thead>
+        <tbody>
+        <php>
+
+        </php>
+        <foreach name="list" item="vo">
+            <tr>
+                <!--                <td>{$vo.id}</td>-->
+                <td>{$vo.question_name}</td>
+                <td>{$vo.select_option}</td>
+                <!--                <td>{$vo.username}</td>-->
+                <td>{$vo.score}</td>
+                <!--                <td>{:date("Y-m-d H:i:s",$vo['createtime'])}</td>-->
+            </tr>
+        </foreach>
+        </tbody>
+    </table>
+    <ul class="pagination">{$page|default=''}</ul>
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+</body>
+</html>

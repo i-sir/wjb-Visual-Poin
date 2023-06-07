@@ -1,0 +1,35 @@
+<include file="public@header"/>
+</head>
+<body>
+<div class="wrap js-check-wrap">
+    <ul class="nav nav-tabs">
+        <li><a href="{:url('goods/find_goods_classify')}">分类列表</a></li>
+        <li class="active"><a href="{:url('goods/add_goods_classify')}">增加分类</a></li>
+    </ul>
+    <form action="{:url('goods/goods_classifyAddPost')}" method="post"
+          class="form-horizontal js-ajax-form margin-top-20">
+        <div class="row">
+            <div class="col-md-9">
+                <table class="table table-bordered">
+                    <tr>
+                        <th>名字<span class="form-required">*</span></th>
+                        <td>
+                            <input class="form-control" type="text" required style="width:400px;" name="name" id="name"
+                                   value="" placeholder="请输入名字"/>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-10">
+                <button type="submit" class="btn btn-primary js-ajax-submit">{:lang('ADD')}</button>
+                <a class="btn btn-default" href="{:url('goods/find_goods_classify')}">{:lang('BACK')}</a>
+            </div>
+        </div>
+    </form>
+</div>
+<script type="text/javascript" src="__STATIC__/js/admin.js"></script>
+
+</body>
+</html>

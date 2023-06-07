@@ -1,0 +1,54 @@
+<include file="public@header"/>
+
+</head>
+<body>
+<div class="wrap">
+    <ul class="nav nav-tabs">
+        <li class="active"><a>设置发货</a></li>
+    </ul>
+    <form method="post" class="form-horizontal js-ajax-form margin-top-20"
+          action="{:url('order/findOrderDeliverPost')}">
+
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"><span class="form-required">*</span>{:lang('快递公司名称')}</label>
+            <div class="col-md-6 col-sm-10">
+
+                <select class="form-control" name="express_id">
+                    <foreach name="shipper_list" item="vo">
+                        <option value="{$vo.id}"
+                        <if condition="$vo.id eq $data['express_id']">selected</if>
+                        >{$vo.name}</option>
+                    </foreach>
+                </select>
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"><span class="form-required">*</span>{:lang('快递单号')}</label>
+            <div class="col-md-6 col-sm-10">
+                <input type="text" class="form-control" id="input-mer_name" required name="express_number"
+                       value="{$data.express_number}" placeholder="请输入快递单号">
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-10">
+                <input type="hidden" name="order_id" value="{$data.id}"/>
+                <button type="submit" class="btn btn-primary js-ajax-submit">{:lang('SAVE')}</button>
+                <a class="btn btn-default" href="javascript:history.back(-1);">{:lang('BACK')}</a>
+            </div>
+        </div>
+
+
+    </form>
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+
+
+</body>
+</html>
+
+
+

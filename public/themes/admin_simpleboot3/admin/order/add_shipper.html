@@ -1,0 +1,65 @@
+<include file="public@header"/>
+
+
+</head>
+<body>
+<div class="wrap">
+    <ul class="nav nav-tabs">
+        <li><a href='{:url("sth/find_shipper_list")}'>{:lang('订单价格列表')}</a></li>
+        <li class="active"><a>添加</a></li>
+    </ul>
+    <form method="post" class="form-horizontal js-ajax-form margin-top-20"
+          action="{:url('sth/shipperAddPost')}">
+
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"><span class="form-required">*</span>{:lang('快递公司名称')}</label>
+            <div class="col-md-6 col-sm-10">
+                <input type="text" class="form-control" id="input-mer_name" required name="name"
+                       value="" placeholder="请输入快递公司名称">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"><span class="form-required">*</span>{:lang('快递公司代码')}</label>
+            <div class="col-md-6 col-sm-10">
+                <input type="text" class="form-control" id="input-mer_name" required name="code"
+                       value="" placeholder="请输入快递公司代码">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"><span class="form-required">*</span>{:lang('code编码')}</label>
+            <div class="col-md-6 col-sm-10">
+                <input type="text" class="form-control" id="input-mer_name" required name="kcode"
+                       value="" placeholder="请输入code编码">
+            </div>
+        </div>
+
+
+        <div class="form-group" style="">
+            <label for="input-mer_name" class="col-sm-2 control-label">{:lang('排序')}</label>
+            <div class="col-md-6 col-sm-10">
+                <input name="list_order" class="form-control" value="10000">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-10">
+                <button type="submit" class="btn btn-primary js-ajax-submit">{:lang('SAVE')}</button>
+                <a class="btn btn-default" href="javascript:history.back(-1);">{:lang('BACK')}</a>
+            </div>
+        </div>
+
+
+    </form>
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+
+
+</body>
+</html>
+
+
+
+
+
+
+

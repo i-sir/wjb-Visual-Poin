@@ -1,0 +1,99 @@
+<include file="public@header"/>
+</head>
+<body>
+<div class="wrap">
+    <ul class="nav nav-tabs">
+        <li><a href="{:url('declare/find_declare')}">申请列表</a></li>
+        <li class="active"><a>编辑</a></li>
+    </ul>
+    <form method="post" class="form-horizontal js-ajax-form margin-top-20" action="{:url('declare/declareEditPost')}">
+        <div class="row">
+            <div class="col-md-9">
+                <table class="table table-bordered">
+
+
+                    <tr>
+                        <th>姓名</th>
+                        <td>
+                            <input class="form-control" type="text" style="width:400px;" name="username" id="username"
+                                   value="{$item.username}" placeholder="请输入姓名"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>联系方式</th>
+                        <td>
+                            <input class="form-control" type="text" style="width:400px;" name="mobile" id="mobile"
+                                   value="{$item.mobile}" placeholder="请输入联系方式"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>产品编号</th>
+                        <td>
+                            <input class="form-control" type="text" style="width:400px;" name="code_sn" id="code_sn"
+                                   value="{$item.code_sn}" placeholder="请输入产品编号"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>地址</th>
+                        <td>
+                            <input class="form-control" type="text" style="width:400px;" name="address" id="address"
+                                   value="{$item.address}" placeholder="请输入地址"/>
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <th>备注</th>
+                        <td>
+                            <textarea class="form-control" name="remark" id="remark"
+                                      style="width: 47%; height: 100px;"
+                                      placeholder="请填写备注">{$item.remark}</textarea>
+                        </td>
+                    </tr>
+
+
+                </table>
+
+            </div>
+
+
+            <div class="form-group">
+                <div class="col-sm-offset-2 col-sm-10">
+                    <input type="hidden" name="id" value="{$item.id}">
+                    <button type="submit" class="btn btn-primary js-ajax-submit">{:lang('SAVE')}</button>
+                    <a class="btn btn-default" href="{:url('declare/find_declare')}">{:lang('BACK')}</a>
+                </div>
+            </div>
+    </form>
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+<script type="text/javascript">
+    //编辑器路径定义
+    var editorURL = GV.WEB_ROOT;
+</script>
+<script type="text/javascript" src="__STATIC__/js/ueditor/ueditor.config.js"></script>
+<script type="text/javascript" src="__STATIC__/js/ueditor/ueditor.all.min.js"></script>
+<script type="text/javascript">
+    $(function () {
+
+        editorcontent = new baidu.editor.ui.Editor();
+        editorcontent.render('content');
+        try {
+            editorcontent.sync();
+        } catch (err) {
+        }
+
+        $('.btn-cancel-thumbnail').click(function () {
+            $('#thumbnail-preview').attr('src', '__TMPL__/public/assets/images/default-thumbnail.png');
+            $('#thumbnail').val('');
+        });
+
+    });
+
+
+</script>
+</body>
+</html>

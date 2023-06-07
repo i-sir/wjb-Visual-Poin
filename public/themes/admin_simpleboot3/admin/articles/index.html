@@ -1,0 +1,71 @@
+<include file="public@header" />
+</head>
+<body>
+	<div class="wrap js-check-wrap">
+		<ul class="nav nav-tabs">
+			<li class="active"><a href="{:url('articless/index')}">所有文章</a></li>
+			<li><a href="{:url('articles/add')}">添加文章</a></li>
+		</ul>
+		<table class="table table-hover table-bordered margin-top-20">
+			<thead>
+				<tr>
+					<th width="50">ID</th>
+					<th>所属分类</th>
+					<th>标题</th>
+					<th>是否推荐</th>
+					<th>是否置顶</th>
+					<th>审核状态</th>
+
+					<th>创建日期</th>
+					<th width="320">{:lang('ACTIONS')}</th>
+				</tr>
+			</thead>
+			<tbody>
+				<php>
+
+				</php>
+				<foreach name="list" item="vo">
+				<tr>
+					<td>{$vo.id}</td>
+					<td>{$vo.cate_name}</td>
+					<td>{$vo.title}</td>
+					<td>{$vo.is_recommend==0?'未推荐':'已推荐'}</td>
+					<td>{$vo.is_top==0?'未置顶':'已置顶'}</td>
+					<td>{$vo.status==0?'待审核':'已通过'}</td>
+
+					<td>{$vo.createtime}</td>
+					<td>
+						<if condition="cmf_get_current_admin_id() eq 1">
+							<if condition="$vo['status'] eq 1">
+								<a class="btn btn-xs btn-primary js-ajax-delete" data-msg="确定取消审核？" href="{:url('articles/update_record',array('id'=>$vo['id'],'status'=>0))}">取消审核</a>
+							<else />
+								<a class="btn btn-xs btn-primary js-ajax-delete" data-msg="确定审核通过？" href="{:url('articles/update_record',array('id'=>$vo['id'],'status'=>1))}">审核通过</a>
+							</if>
+						</if>
+						
+
+						<if condition="$vo['is_recommend'] eq 1">
+							<a class="btn btn-xs btn-primary js-ajax-delete" data-msg="确定取消推荐？" href="{:url('articles/update_record',array('id'=>$vo['id'],'is_recommend'=>0))}">取消推荐</a>
+						<else />
+							<a class="btn btn-xs btn-primary js-ajax-delete" data-msg="确定推荐？" href="{:url('articles/update_record',array('id'=>$vo['id'],'is_recommend'=>1))}">推荐</a>
+						</if>
+
+						<if condition="$vo['is_top'] eq 1">
+							<a class="btn btn-xs btn-primary js-ajax-delete" data-msg="确定取消置顶？" href="{:url('articles/update_record',array('id'=>$vo['id'],'is_top'=>0))}">取消置顶</a>
+						<else />
+							<a class="btn btn-xs btn-primary js-ajax-delete" data-msg="确定置顶？" href="{:url('articles/update_record',array('id'=>$vo['id'],'is_top'=>1))}">置顶</a>
+						</if>
+
+                        <a class="btn btn-xs btn-primary" href="{:url('articles/edit',array('id'=>$vo['id']))}">{:lang('EDIT')}</a>
+                        <a class="btn btn-xs btn-danger js-ajax-delete" href="{:url('articles/delete',array('id'=>$vo['id']))}">{:lang('DELETE')}</a>
+                    </td>
+				</tr>
+				</foreach>
+			</tbody>
+		</table>
+		<ul class="pagination">{$page|default=''}</ul>
+
+	</div>
+	<script src="__STATIC__/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<include file="public@head"/>
+</head>
+<body>
+<div class="wrap js-check-wrap">
+    <ul class="nav nav-tabs">
+        <volist name="group" id="vo">
+            <eq name="group_id" value="$key">
+                <li class="active"><a href="#" data-toggle="tab">{$vo}</a></li>
+                <else/>
+                <li><a href="{:cmf_plugin_url('Configs://AdminIndex/index', ['group_id' => $key])}">{$vo}</a></li>
+            </eq>
+        </volist>
+        <if condition="APP_DEBUG">
+            <li><a href="{:cmf_plugin_url('Configs://AdminIndex/add')}">添加参数</a></li>
+        </if>
+    </ul>
+    <form class="form-horizontal js-ajax-form margin-top-20"
+          action="{:cmf_plugin_url('Configs://AdminIndex/index', ['group_id' => $group_id])}"
+          method="post">
+        <volist name="config" id="vo">
+            <div class="form-group">
+                <if condition="$vo['type'] eq 'line'">
+                    <label class="col-sm-2 control-label"><strong style="color:red">{$vo.label}:</strong></label>
+                    <div class="col-sm-10">
+                        <if condition="APP_DEBUG">
+                            <div class="item-right">
+                                <a href="{:cmf_plugin_url('Configs://AdminIndex/add', ['group_id'=>$vo['groupid'],'groupid' => $vo['groupid'],'ename'=>$vo['name']])}"
+                                   class="btn btn-primary btn-sm"><i class="fa fa-edit" aria-hidden="true"></i>编辑</a>
+                                <a event="delete"
+                                   data-url="{:cmf_plugin_url('Configs://AdminIndex/delete', ['group_id'=>$vo['groupid'],'ename'=>$vo['name']])}"
+                                   class="btn btn-danger btn-sm"><i class="fa fa-trash-o" aria-hidden="true"></i>删除</a>
+                            </div>
+                        </if>
+                    </div>
+                    <else/>
+                    <label class="col-sm-2 control-label">{$vo.label}</label>
+                    <div class="col-sm-10">
+                        <switch name="vo.type">
+                            <case value="textarea">
+                                <textarea rows="4" class="form-control item-left" cols="60" name="{$vo.name}">{$vo.value}</textarea>
+                            </case>
+                            <case value="number">
+                                <input type="number" class="form-control item-left" name="{$vo.name}"
+                                       value="{$vo.value}">
+                            </case>
+                            <case value="img">
+                                <input type="text" name="{$vo.name}" id="{$vo.name}" value="{$vo.value}"
+                                       class="form-control item-left">
+                                <button type="button" class="btn btn-primary Preview" style="margin-left: 10px"><i
+                                        class="fa fa-search" aria-hidden="true"></i>查看
+                                </button>
+                                <a href="javascript:uploadImage('图片上传','#{$vo.name}');" class="btn btn-primary">
+                                    <i class="fa fa-cloud-upload" aria-hidden="true"></i>
+                                    上传图片
+                                </a>
+                            </case>
+                            <case value="select">
+                                <select name="{$vo.name}" class="form-control item-left">
+                                    <volist name="vo.data" id="vd">
+                                        <if condition="$vd['value'] eq $vo['value']">
+                                            <option value="{$vd.value}" selected="selected">{$vd.name}</option>
+                                            <else/>
+                                            <option value="{$vd.value}">{$vd.name}</option>
+                                        </if>
+                                    </volist>
+                                </select>
+                            </case>
+                            <case value="radio">
+                                <volist name="vo.data" id="vd">
+                                    <if condition="$vd['value'] eq $vo['value']">
+                                        <label><input type="radio" name="{$vo.name}" value="{$vd.value}"
+                                                      checked="checked">{$vd.name}<span>[{$vd.value}]</span></label>
+                                        <else/>
+                                        <label><input type="radio" name="{$vo.name}"
+                                                      value="{$vd.value}">{$vd.name}<span>[{$vd.value}]</span></label>
+                                    </if>
+                                </volist>
+                            </case>
+                            <case value="checkbox">
+                                <volist name="vo.data" id="vd">
+                                    <if condition="in_array($vd['value'],(array)$vo['value'])">
+                                        <label><input type="checkbox" name="{$vo.name}[]" value="{$vd.value}"
+                                                      checked="checked">{$vd.name}<span>[{$vd.value}]</span></label>
+                                        <else/>
+                                        <label><input type="checkbox" name="{$vo.name}[]" value="{$vd.value}">{$vd.name}<span>[{$vd.value}]</span></label>
+                                    </if>
+                                </volist>
+                            </case>
+                            <default/>
+                            <input type="text" name="{$vo.name}" class="form-control item-left" value="{$vo.value}">
+                        </switch>
+                        <if condition="APP_DEBUG">
+                            <span class="tips">{$vo.about}<a style="color: red">使用cmf_config('{$vo.name}')</a></span>
+                            <div class="item-right">
+                                <a href="{:cmf_plugin_url('Configs://AdminIndex/add', ['group_id'=>$vo['groupid'],'groupid' => $vo['groupid'],'ename'=>$vo['name']])}"
+                                   class="btn btn-primary btn-sm"><i class="fa fa-edit" aria-hidden="true"></i>编辑</a>
+                                <a event="delete"
+                                   data-url="{:cmf_plugin_url('Configs://AdminIndex/delete', ['group_id'=>$vo['groupid'],'ename'=>$vo['name']])}"
+                                   class="btn btn-danger btn-sm"><i class="fa fa-trash-o" aria-hidden="true"></i>删除</a>
+                            </div>
+                        </if>
+                    </div>
+                </if>
+
+            </div>
+        </volist>
+        <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-10">
+                <button type="submit" class="btn btn-primary js-ajax-submit" data-refresh="0">保存设置</button>
+                <if condition="APP_DEBUG">
+                    <button type="button" event="delete"
+                            data-url="{:cmf_plugin_url('Configs://AdminIndex/delete', ['group_id'=>$group_id,'type'=>'all'])}"
+                            class="btn btn-danger">清空当前参数
+                    </button>
+                </if>
+            </div>
+        </div>
+    </form>
+</div>
+</body>
+</html>
+<include file="public@scripts"/>
+<script>
+    $('.Preview').click(function () {
+        if ($(this).prev().val()) {
+            imagePreviewDialog($(this).prev().val());
+        }
+    });
+
+    function uploadImage(dialog_title, input_selector, extra_params, app) {
+        openUploadDialog(dialog_title, function (dialog, files) {
+            $(input_selector).val(files[0].preview_url);
+        }, extra_params, 0, 'image', app);
+    }
+
+    $('[event=delete]').click(function () {
+        var url = $(this).data('url');
+        layer.confirm('您确定要删除吗?', {
+            title: '系统提示',
+            btn: ['确定', '取消'],
+            icon: 7
+        }, function (index) {
+            layer.close(index);
+            var ld = layer.msg('加载中...', {icon: 16, shade: 0.01});
+            $.ajax({
+                type: 'get',
+                url: url,
+                success: function (e) {
+                    layer.close(ld);
+                    if (e.code == 1) {
+                        layer.msg(e.msg, {icon: 6, time: 1000}, function () {
+                            location.reload();
+                        });
+
+                    } else {
+                        layer.msg(e.msg, {icon: 5});
+                    }
+                }
+            });
+        });
+
+    });
+</script>

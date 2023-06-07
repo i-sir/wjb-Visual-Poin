@@ -1,0 +1,47 @@
+<include file="public@header"/>
+</head>
+<body>
+<div class="wrap js-check-wrap">
+    <ul class="nav nav-tabs">
+        <li class="active"><a href="{:url('navigation/navigation_second_list',array('pid'=>$pid))}">列表</a></li>
+        <li><a href="{:url('navigation/add_navigation_second',array('pid'=>$pid))}">添加信息</a></li>
+    </ul>
+
+
+    <table class="table table-hover table-bordered margin-top-20">
+        <thead>
+        <tr>
+<!--            <th width="50">ID</th>-->
+            <th>对着陆最低标准的影响</th>
+            <th>结果</th>
+            <th>创建日期</th>
+            <th width="320">{:lang('ACTIONS')}</th>
+        </tr>
+        </thead>
+        <tbody>
+        <php>
+
+        </php>
+        <foreach name="list" item="vo">
+            <tr>
+<!--                <td>{$vo.id}</td>-->
+                <td>{$vo.name}</td>
+                <td>{$vo.value}</td>
+                <td>{$vo.createtime|date="Y-m-d H:i:s"}</td>
+                <td>
+                    <a class="btn btn-xs btn-primary" href="{:url('navigation/edit_navigation_second',array('id'=>$vo['id'],'pid'=>$pid))}">{:lang('EDIT')}</a>
+                    <a class="btn btn-xs btn-danger js-ajax-delete"
+                       href="{:url('navigation/delete_navigation_second',array('id'=>$vo['id'],'pid'=>$pid))}">{:lang('DELETE')}</a>
+                </td>
+            </tr>
+        </foreach>
+        </tbody>
+    </table>
+
+
+    <ul class="pagination">{$page|default=''}</ul>
+
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+</body>
+</html>

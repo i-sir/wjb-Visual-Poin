@@ -1,0 +1,231 @@
+<include file="public@header"/>
+
+
+</head>
+<body>
+<div class="wrap">
+    <ul class="nav nav-tabs">
+        <li class="active"><a>订单详情</a></li>
+    </ul>
+    <form class="form-horizontal js-ajax-form margin-top-20">
+
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"> 用户id:</label>
+            <div class="col-md-6 col-sm-10">
+                {$data.user_id}
+            </div>
+        </div>
+
+        <!--        <div class="form-group">-->
+        <!--            <label for="input-mer_name" class="col-sm-2 control-label">骑手id:</label>-->
+        <!--            <div class="col-md-6 col-sm-10">-->
+        <!--                {$data.rider_id}-->
+        <!--            </div>-->
+        <!--        </div>-->
+
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"> 单号 :</label>
+            <div class="col-md-6 col-sm-10">
+                {$data.order_sn}
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"> 收货人姓名:</label>
+            <div class="col-md-6 col-sm-10">
+                {$data.consignee}
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"> 收货人手机号:</label>
+            <div class="col-md-6 col-sm-10">
+                {$data.consignee_mobile}
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"> 状态:</label>
+            <div class="col-md-6 col-sm-10">
+                {$data.status_text}
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"> 备注:</label>
+            <div class="col-md-6 col-sm-10">
+                {$data.remark}
+            </div>
+        </div>
+        <!--        <div class="form-group">-->
+        <!--            <label for="input-mer_name" class="col-sm-2 control-label"> 是否加急:</label>-->
+        <!--            <div class="col-md-6 col-sm-10">-->
+        <!--                {$data.is_urgent_text}-->
+        <!--            </div>-->
+        <!--        </div>-->
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"> 订单费用:</label>
+            <div class="col-md-6 col-sm-10">
+                {$data.order_price}
+            </div>
+        </div>
+        <!--        <div class="form-group">-->
+        <!--            <label for="input-mer_name" class="col-sm-2 control-label"> 加急费用:</label>-->
+        <!--            <div class="col-md-6 col-sm-10">-->
+        <!--                {$data.urgent_price}-->
+        <!--            </div>-->
+        <!--        </div>-->
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"> 支付金额:</label>
+            <div class="col-md-6 col-sm-10">
+                {$data.total_price}
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"> 支付方式:</label>
+            <div class="col-md-6 col-sm-10">
+                {$data.pay_type_text}
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"> 支付时间:</label>
+            <div class="col-md-6 col-sm-10">
+                <if condition="$data['pay_time']">
+                    {$data.pay_time|date='Y-m-d H:i:s'}
+                </if>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"> 实际支付金额:</label>
+            <div class="col-md-6 col-sm-10">
+                {$data.real_price}
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"> 物流公司:</label>
+            <div class="col-md-6 col-sm-10">
+                {$data.express_type}
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"> 物流单号:</label>
+            <div class="col-md-6 col-sm-10">
+                {$data.express_number}
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"> 取货码:</label>
+            <div class="col-md-6 col-sm-10">
+                {$data.pickup_code}
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"> 收货地址:</label>
+            <div class="col-md-6 col-sm-10">
+                {$data.consignee}
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"> 收货人姓名:</label>
+            <div class="col-md-6 col-sm-10">
+                <p>
+                    地址:
+                    {$data.province_code}-{$data.city_code}-{$data.county_code}-{$data.building}-{$data.house}房间号
+                <p> {$data.address}</p>
+                </p>
+            </div>
+        </div>
+
+        <!--        <div class="form-group">-->
+        <!--            <label for="input-mer_name" class="col-sm-2 control-label"> 骑手姓名:</label>-->
+        <!--            <div class="col-md-6 col-sm-10">-->
+        <!--                {$data.cancel_reason}-->
+        <!--            </div>-->
+        <!--        </div>-->
+        <!--        <div class="form-group">-->
+        <!--            <label for="input-mer_name" class="col-sm-2 control-label"> 骑手手机号:</label>-->
+        <!--            <div class="col-md-6 col-sm-10">-->
+        <!--                {$data.rider_mobile}-->
+        <!--            </div>-->
+        <!--        </div>-->
+        <!--        <div class="form-group">-->
+        <!--            <label for="input-mer_name" class="col-sm-2 control-label"> 骑手头像:</label>-->
+        <!--            <div class="col-md-6 col-sm-10">-->
+        <!--                <img src="{:cmf_get_image_preview_url($data.rider_avatar)}"-->
+        <!--                     style="width:100px;height:70px;">-->
+        <!--            </div>-->
+        <!--        </div>-->
+
+
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"> 时间:</label>
+            <div class="col-md-6 col-sm-10">
+                <if condition="$data['create_time'] neq ''">
+                    <p>下单时间: {$data.create_time|date='Y-m-d H:i:s'}</p>
+                </if>
+                <!--                <if condition="$data['receiving_time'] neq ''">-->
+                <!--                    <p>骑手接单时间: {$data.receiving_time|date='Y-m-d H:i:s'}</p>-->
+                <!--                </if>-->
+                <!--                <if condition="$data['collect_time'] neq ''">-->
+                <!--                    <p>骑手取件时间: {$data.collect_time|date='Y-m-d H:i:s'}</p>-->
+                <!--                </if>-->
+                <!--                <if condition="$data['delivery_time'] neq ''">-->
+                <!--                    <p>骑手送达时间: {$data.delivery_time|date='Y-m-d H:i:s'}</p>-->
+                <!--                </if>-->
+                <if condition="$data['accomplish_time'] neq ''">
+                    <p>用户确认(完成)时间: {$data.accomplish_time|date='Y-m-d H:i:s'}</p>
+                </if>
+                <if condition="$data['cancel_time'] neq ''">
+                    <p>取消订单时间: {$data.cancel_time|date='Y-m-d H:i:s'}</p>
+                </if>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"> 是否取消订单:</label>
+            <div class="col-md-6 col-sm-10">
+                {$data.is_cancel_text}
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"> 取消订单备注:</label>
+            <div class="col-md-6 col-sm-10">
+                {$data.cancel_remark}
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="input-mer_name" class="col-sm-2 control-label"> 取消原因:</label>
+            <div class="col-md-6 col-sm-10">
+                {$data.cancel_reason}
+            </div>
+        </div>
+
+
+        <!--        图片信息-->
+        <br>
+        <br>
+        <br>
+        <!--        <div class="form-group">-->
+        <!--            <label for="input-mer_name" class="col-sm-2 control-label"> 图片信息:</label>-->
+        <!--            <div class="col-md-6 col-sm-10">-->
+        <!--                <foreach name="images" item="vo">-->
+        <!--                    <p>-->
+        <!--                        {$vo.status_text}-照片:-->
+        <!--                    </p>-->
+        <!--                    <foreach name="vo.images_text" item="v">-->
+        <!--                        <img src="{:cmf_get_image_preview_url($v.images)}"-->
+        <!--                             style="width:100px;height:70px;">-->
+        <!--                    </foreach>-->
+        <!--                </foreach>-->
+        <!--            </div>-->
+        <!--        </div>-->
+
+    </form>
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+
